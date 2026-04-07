@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Before Language Settles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #f8f8f8;
+      --text: #8a8a8a;
+      --text-dark: #1f1f1f;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: 'Inter', Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      padding: 0;
+    }
+
+    .frame {
+      min-height: 100vh;
+      background: #f8f8f8;
+      position: relative;
+      overflow: hidden;
+      padding: 48px 64px 36px;
+    }
+
+    .title-row {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(42px, 7vw, 130px);
+      padding: 0 64px;
+      transform: translateY(-4%);
+    }
+
+    .word-link {
+      text-decoration: none;
+      color: inherit;
+      display: inline-block;
+    }
+
+    .word {
+      display: inline-flex;
+      gap: 0.01em;
+      font-size: 62px;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .word .char {
+      display: inline-block;
+      color: var(--text);
+      opacity: 1;
+      transform: translateY(0px);
+      transition:
+        color 0.35s ease,
+        opacity 0.35s ease,
+        transform 0.35s ease;
+      will-change: transform, opacity, color;
+    }
+
+    .word.active .char {
+      animation: waveFloat 1.6s ease-in-out infinite;
+    }
+
+    .word.active .char:nth-child(1) { animation-delay: 0s; }
+    .word.active .char:nth-child(2) { animation-delay: 0.08s; }
+    .word.active .char:nth-child(3) { animation-delay: 0.16s; }
+    .word.active .char:nth-child(4) { animation-delay: 0.24s; }
+    .word.active .char:nth-child(5) { animation-delay: 0.32s; }
+    .word.active .char:nth-child(6) { animation-delay: 0.40s; }
+    .word.active .char:nth-child(7) { animation-delay: 0.48s; }
+    .word.active .char:nth-child(8) { animation-delay: 0.56s; }
+
+    @keyframes waveFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      25% {
+        transform: translateY(-12px);
+      }
+      50% {
+        transform: translateY(8px);
+      }
+      75% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .bottom-meta {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      font-size: 13px;
+      line-height: 1.35;
+      letter-spacing: 0;
+      color: var(--text);
+    }
+
+    .meta-left {
+      max-width: 320px;
+    }
+
+    .meta-right {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 980px) {
+      .title-row {
+        flex-direction: column;
+        gap: 28px;
+        transform: none;
+      }
+
+      .bottom-meta {
+        left: 28px;
+        right: 28px;
+        bottom: 28px;
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 18px;
+      }
+
+      .meta-right {
+        text-align: left;
+        white-space: normal;
+      }
+
+      .frame {
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <section class="title-row">
+      <a class="word-link" href="rehearsal-1.html" aria-label="Go to Rehearsal Loop I">
+        <div class="word" data-word="BEFORE"></div>
+      </a>
+      <a class="word-link" href="rehearsal-2.html" aria-label="Go to Rehearsal Loop II">
+        <div class="word" data-word="LANGUAGE"></div>
+      </a>
+      <a class="word-link" href="rehearsal-3.html" aria-label="Go to Rehearsal Loop III">
+        <div class="word" data-word="SETTLES"></div>
+      </a>
+    </section>
+
+    <section class="bottom-meta">
+      <div class="meta-left">
+        A graduate thesis exhibition by Yuxuan Lin (Sherry), presented to OCAD University<br>for the degree of Master of Fine Arts in Interdisciplinary Art, Media and Design (IAMD)
+      </div>
+      <div class="meta-right">©2026 YUXUANLIN All Rights Reserved.</div>
+    </section>
+  </main>
+
+  <script>
+    const words = document.querySelectorAll('.word');
+
+    function buildWord(el) {
+      const text = el.dataset.word || '';
+      el.innerHTML = '';
+      [...text].forEach((letter) => {
+        const span = document.createElement('span');
+        span.className = 'char';
+        span.textContent = letter;
+        el.appendChild(span);
+      });
+    }
+
+    function randomizeChars(el) {
+      const chars = el.querySelectorAll('.char');
+      chars.forEach((char) => {
+        const opacity = 0.18 + Math.random() * 0.82;
+        const gray = Math.floor(255 - Math.random() * 224);
+        char.style.opacity = opacity.toFixed(2);
+        char.style.color = `rgb(${gray}, ${gray}, ${gray})`;
+      });
+    }
+
+    function resetChars(el) {
+      const chars = el.querySelectorAll('.char');
+      chars.forEach((char) => {
+        char.style.opacity = '1';
+        char.style.color = 'var(--text)';
+      });
+    }
+
+    words.forEach((word) => {
+      buildWord(word);
+
+      let intervalId = null;
+
+      word.addEventListener('mouseenter', () => {
+        word.classList.add('active');
+        randomizeChars(word);
+        intervalId = window.setInterval(() => {
+          randomizeChars(word);
+        }, 140);
+      });
+
+      word.addEventListener('mouseleave', () => {
+        word.classList.remove('active');
+        window.clearInterval(intervalId);
+        intervalId = null;
+        resetChars(word);
+      });
+    });
+  </script>
+</body>
+</html>
